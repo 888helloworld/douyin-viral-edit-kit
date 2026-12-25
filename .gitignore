@@ -1,0 +1,46 @@
+# Secrets & credentials (NEVER commit real keys!)
+secrets.json
+.env
+.env.*
+*.key
+*.pem
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Media, renders, mezzanine caches & working directories
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.m4v
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.aac
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.7z
+*.trf
+*.ass
+_sdr_cache/
+_work_naming/
+_work_cut/
+_fps_cache.json
+output/
+dist/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

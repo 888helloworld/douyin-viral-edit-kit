@@ -1,0 +1,33 @@
+{
+  "_说明": "抖音巨量/千川卡审违禁词库（口播文案 / 字幕 / 标题 / 封面字 全链路扫描）。level=error 直接拦截渲染/TTS/封面；warn 只提示。弹窗图片不扫描（用户确认：弹窗图停留约 1s，允许使用）。新增卡审词直接往 rules 里加一行即可。",
+  "rules": [
+    {"pattern": "[无零0〇]\\s*添加", "level": "error", "category": "无添加", "reason": "“无添加/0添加/零添加/天然无添加/配料干净无添加”视频和标题都不能出现", "suggest": "生产过程不额外添加防腐剂、香精、色素、甜味剂、白砂糖 / 没有乱七八糟的香精防腐剂"},
+    {"pattern": "拒绝添加|纯天然|天然无", "level": "warn", "category": "无添加", "reason": "接近“无添加”的绝对化表述", "suggest": "生产过程不额外添加……"},
+
+    {"pattern": "积食|消食|助消化|消化不良|开胃|胃口大开|健脾|健胃", "level": "error", "category": "功效词", "reason": "普通食品不得宣称功效（含“积食”“胃口大开”）", "suggest": "孩子一口接一口 / 配饭也爱喝"},
+    {"pattern": "上火|降火|去火|败火|清火|下火|火气", "level": "error", "category": "功效词", "reason": "“上火”类功效词", "suggest": "删除，改讲口感：清甜爽口"},
+    {"pattern": "润肺|润燥|润心|润喉|清肺|养肺|止咳|咳嗽|化痰|清热|祛湿|解毒|排毒", "level": "error", "category": "功效词", "reason": "“润肺/润心润肺润燥/止咳/清热”等功效词", "suggest": "删除，改讲原料与口感"},
+    {"pattern": "免疫|抵抗力|治疗|药效|疗效|调理|保健", "level": "error", "category": "功效词", "reason": "普通食品不得宣称保健/治疗作用", "suggest": "删除"},
+
+    {"pattern": "(嗓子|喉咙).{0,3}(干|痛|疼|哑|不舒服|难受)", "level": "error", "category": "身体负面状态", "reason": "如“孩子嗓子干不舒服”", "suggest": "删除身体状态描述，改讲场景：出门带着方便"},
+    {"pattern": "口干舌燥|口干|哭闹|难受|不舒服|整夜.{0,3}担心|担心.{0,3}(整夜|一夜)|睡不好|睡不着|生病|便秘|发烧", "level": "error", "category": "身体负面状态", "reason": "如“哭闹难受的夜晚”“整夜的担心”", "suggest": "改成行为/情绪：不爱喝白水、喝水要哄半天"},
+
+    {"pattern": "最", "level": "error", "category": "极限词", "reason": "“最”字一律规避（含最好/最怕/最后/最近）", "suggest": "最好→很好/真心好；最后→后面；最近→这阵子"},
+    {"pattern": "首选|天花板|第一(?!口|次|眼|步|天|时间|箱|袋)|顶级|极品|唯一|绝对|万能|史上|全网.{0,2}(低|好)|NO\\.?1|TOP\\s?1|100%|百分百|王炸", "level": "error", "category": "极限词", "reason": "如“儿童饮品天花板”“宝妈送礼首选”", "suggest": "送礼很体面 / 宝妈们回购很多"},
+    {"pattern": "安排这款|安排上|给我安排", "level": "error", "category": "诱导话术", "reason": "“安排这款”类诱导话术", "suggest": "点左下角看看"},
+    {"pattern": "上热门|dou\\+|DOU\\+|求推荐|求流量", "level": "error", "category": "诱导话术", "reason": "标题“@上热门🔥🔥🔥”属诱导营销", "suggest": "删除"},
+    {"pattern": "@", "level": "warn", "category": "诱导话术", "reason": "标题里的 @ 容易被判诱导", "suggest": "删除 @"},
+    {"pattern": "🔥", "level": "warn", "category": "诱导话术", "reason": "标题堆 🔥 常和“上热门”一起被判诱导", "suggest": "删除"},
+    {"pattern": "好评|五星|返现|晒单有礼|点赞抽奖", "level": "error", "category": "诱导话术", "reason": "诱导好评", "suggest": "删除"},
+    {"pattern": "智商税|割韭菜|垃圾|千万别买|别再买|踩雷|坑人", "level": "warn", "category": "拉踩", "reason": "拉踩/贬低其他商品", "suggest": "只讲自家优点，不点名对比"},
+
+    {"pattern": "(热销|卖了|销量|卖出|狂卖|已售|售出).{0,6}[0-9一二两三四五六七八九十百千万亿]+.{0,2}(万|亿|袋|单|件|箱|份|瓶)", "level": "error", "category": "无来源数据", "reason": "无有效证明的具体销量数据（如“热销三个多亿袋”）", "suggest": "回购的宝妈很多"},
+    {"pattern": "[0-9一二两三四五六七八九十百千]+多?(万|亿)(袋|单|件|箱|份|瓶|人)", "level": "error", "category": "无来源数据", "reason": "无有效证明的销量/人数数据", "suggest": "删除具体数字"},
+    {"pattern": "(医生|专家|儿科|营养师).{0,4}(推荐|建议|都说)", "level": "error", "category": "权威背书", "reason": "医生/专家推荐属违规背书", "suggest": "删除"}
+  ],
+  "minor_prompt_rule": {
+    "_说明": "AI 视频/首帧提示词：孩子只能喝、笑、展示产品，不能开口介绍/推销",
+    "kid": "孩子|小孩|萌娃|宝宝|女孩|男孩|小朋友|小姑娘|闺女|儿子|child|kid|girl|boy|toddler|baby",
+    "speech": "说话|开口说|开口介绍|介绍|推荐|讲解|口播|对着镜头说|speak|speaking|talk|talking|says|saying|introduc|recommend|promot|lip ?sync|lipsync|dialogue"
+  }
+}
